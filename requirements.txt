@@ -3,11 +3,4 @@ scipy
 matplotlib
 networkx
 pyyaml
-pytest
-
-geopandas
-osmnx
-shapely
-pyproj
-rasterio
-fiona
+pillow

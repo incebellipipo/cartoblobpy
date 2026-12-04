@@ -11,7 +11,7 @@ description = "A simple map representation and path planning library for 2D occu
 readme = "README.md"
 requires-python = ">=3.9"
 license = { file = "LICENCE" }
-dynamic = ["version", "dependencies"]
+dynamic = ["version", "dependencies", "optional-dependencies"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
@@ -37,6 +37,11 @@ where = ["src"]
 
 [tool.setuptools.dynamic]
 dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.dynamic.optional-dependencies]
+# OSM-based map generation (cartoblobpy.map_generation)
+geo = { file = ["requirements.geo.txt"] }
+test = { file = ["requirements.test.txt"] }
 
 [tool.setuptools.package-data]
 

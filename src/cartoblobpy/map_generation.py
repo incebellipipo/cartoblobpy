@@ -1,12 +1,19 @@
 import math
 import yaml
 from pathlib import Path
-import osmnx as ox
-import geopandas as gpd
 import matplotlib.pyplot as plt
-from shapely.geometry import box, Point, LineString
-from shapely.ops import polygonize, unary_union, nearest_points, linemerge
-from pyproj import Transformer
+
+try:
+    import osmnx as ox
+    import geopandas as gpd
+    from shapely.geometry import box, Point, LineString
+    from shapely.ops import polygonize, unary_union, nearest_points, linemerge
+    from pyproj import Transformer
+except ImportError as e:
+    raise ImportError(
+        "cartoblobpy.map_generation needs the optional geo dependencies. "
+        "Install them with: pip install 'cartoblobpy[geo]'"
+    ) from e
 
 
 def create_map(
